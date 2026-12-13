@@ -458,7 +458,7 @@
 #oferta .up-nao:hover,
 #oferta .up-nao:focus-visible { background: #d4e2ff28; border-color: #f9dfa6; }
 
-#oferta .plan > ul { font-size: 16px; line-height: 1.45; }
+#oferta .plan > ul { font-size: 18px; line-height: 1.45; }
 #oferta .plan > ul > li:not(.plan-bonus)::before {
   content: '';
   flex: 0 0 16px;
@@ -470,23 +470,27 @@
 #oferta .plan > ul > li.no::before {
   clip-path: polygon(20% 8%, 50% 38%, 80% 8%, 92% 20%, 62% 50%, 92% 80%, 80% 92%, 50% 62%, 20% 92%, 8% 80%, 38% 50%, 8% 20%);
 }
-#oferta .plan.full > ul > .plan-bonus {
-  align-items: center;
-  min-height: 52px;
-  padding: 12px 16px;
-  margin-top: -7px;
-  border-inline: 1px solid #d9bd8366;
-  background: #f9dfa615;
+
+.bonus .bonus-grid {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 620px;
+  gap: 16px;
+  margin-inline: auto;
 }
-#oferta .plan.full > ul > .plan-bonus:not(.plan-bonus + .plan-bonus) {
-  margin-top: 9px;
-  border-top: 1px solid #d9bd8366;
-  border-radius: 14px 14px 0 0;
+.bonus .b-card {
+  display: grid;
+  grid-template-columns: minmax(100px, 32%) minmax(0, 1fr);
+  grid-template-areas: "art label" "art copy";
+  grid-template-rows: auto 1fr;
+  gap: 8px 16px;
+  padding: 12px;
+  text-align: left;
 }
-#oferta .plan.full > ul > .plan-bonus + .plan-bonus {
-  border-top: 1px solid #d9bd832e;
-}
-#oferta .plan.full > ul > .plan-bonus:last-child {
-  border-bottom: 1px solid #d9bd8366;
-  border-radius: 0 0 14px 14px;
+.bonus .b-card .img { grid-area: art; margin: 0; align-self: center; }
+.bonus .b-card .num { grid-area: label; justify-self: start; align-self: end; margin: 8px 0 0; }
+.bonus .b-card .body { grid-area: copy; padding: 0 6px 8px 0; }
+.bonus .b-card h3 { font-size: clamp(15px, 3vw, 20px); }
+.bonus .b-card p { font-size: clamp(13px, 2.5vw, 15px); }
+@media (max-width: 400px) {
+  .bonus .b-card { gap: 5px 10px; padding: 9px; }
 }
