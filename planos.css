@@ -457,3 +457,20 @@
 }
 #oferta .up-nao:hover,
 #oferta .up-nao:focus-visible { background: #d4e2ff28; border-color: #f9dfa6; }
+
+#oferta .plan > ul { font-size: 16px; line-height: 1.45; }
+#oferta .plan > ul > li:not(.plan-bonus)::before {
+  content: '';
+  display: block;
+  flex: 0 0 16px;
+  height: 16px;
+  margin-top: 0.2em;
+  background:
+    linear-gradient(45deg, transparent 42%, currentColor 42% 58%, transparent 58%) 1px 8px / 6px 6px no-repeat,
+    linear-gradient(-45deg, transparent 43%, currentColor 43% 57%, transparent 57%) 4px 2px / 11px 12px no-repeat;
+}
+#oferta .plan > ul > li.no::before {
+  background:
+    linear-gradient(45deg, transparent 43%, currentColor 43% 57%, transparent 57%) center / 12px 12px no-repeat,
+    linear-gradient(-45deg, transparent 43%, currentColor 43% 57%, transparent 57%) center / 12px 12px no-repeat;
+}
